@@ -14,6 +14,7 @@ import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.ui.unit.Constraints
@@ -193,7 +194,9 @@ fun App(model: AppModel, nav: Nav) {
                 })
                 NavigationBarItem(nav.tab == 1, { nav.tab = 1; nav.root() },
                     icon = { Icon(painterResource(R.drawable.ic_watch), null, Modifier.size(24.dp)) }, label = { Text(stringResource(R.string.watch)) })
-            }
+                NavigationBarItem(nav.tab == 3, { nav.tab = 3; nav.root() },
+                    icon = { Icon(Icons.Default.Edit, null) }, label = { Text("Заметки", maxLines = 1) })
+           }
         },
     ) { pad ->
         Column(Modifier.padding(pad)) {
@@ -207,6 +210,7 @@ fun App(model: AppModel, nav: Nav) {
                 nav.face != null -> "face:${nav.face}"
                 nav.tab == 0 -> "catalog"
                 nav.tab == 2 -> "apps"
+                nav.tab == 3 -> "notes"
                 else -> "watch"
             }
             saveableStateHolder.SaveableStateProvider(key) {
@@ -220,6 +224,7 @@ fun App(model: AppModel, nav: Nav) {
                     nav.face != null -> FaceScreen(model, nav.face!!, { nav.face = "user:$it" }) { nav.face = null }
                     nav.tab == 0 -> CatalogScreen(model) { nav.face = it }
                     nav.tab == 2 -> AppsScreen(model) { nav.app = it }
+                    nav.tab == 3 -> NotesScreen(model)
                     else -> WatchScreen(model, nav) { nav.signingIn = true }
                 }
             }
