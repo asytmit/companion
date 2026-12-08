@@ -76,9 +76,9 @@ private const val PREFS = "fmc_notes_store"
 private const val KEY_LIST = "notes_json"
 private const val KEY_GLASS = "liquid_glass"
 private const val WATCH_PKG = "notes"
-private const val WATCH_MAX_BYTES = 16_000
-private const val CHUNK_BYTES = 2_000
-private const val MAX_CHUNKS = 8
+private const val WATCH_MAX_BYTES = 10_000
+private const val CHUNK_BYTES = 900
+private const val MAX_CHUNKS = 11
 
 data class NoteItem(
     val id: Long,
